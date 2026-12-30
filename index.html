@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nikiti Bus</title>
+<meta name="description" content="Ônibus de Niterói no mapa, em tempo real.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14191f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Mapa com os ônibus de Niterói"></div>
+
+<div id="status" role="status" data-state="wait"><i></i><span>Conectando…</span></div>
+<button id="locate" class="fab" aria-label="Mostrar minha localização">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+</button>
+<div id="toast" role="alert" hidden></div>
+
+<section id="card" aria-live="polite" hidden></section>
+
+<section id="sheet" aria-label="Linhas">
+  <button id="handle" aria-expanded="false" aria-controls="panel"><span></span><b id="summary">Todas as linhas</b><em id="toggleLabel">Escolher linhas</em></button>
+  <div id="chips"></div>
+  <div id="panel">
+    <input id="search" type="search" placeholder="Número, bairro ou destino" aria-label="Buscar linha" autocomplete="off">
+    <ul id="lines"></ul>
+    <p class="src">Dados: Gêmeo Digital e SIG da Prefeitura de Niterói. Cor do ônibus sem filtro: <b class="nit">TransNit</b>, <b class="oce">TransOceânico</b>.</p>
+  </div>
+</section>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
