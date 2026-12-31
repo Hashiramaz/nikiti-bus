@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-tab="bus">
 <div id="map" aria-label="Mapa com os ônibus de Niterói"></div>
 
 <div id="status" role="status" data-state="wait"><i></i><span>Conectando…</span></div>
@@ -30,9 +30,15 @@
   <div id="panel">
     <input id="search" type="search" placeholder="Número, bairro ou destino" aria-label="Buscar linha" autocomplete="off">
     <ul id="lines"></ul>
-    <p class="src">Dados: Gêmeo Digital e SIG da Prefeitura de Niterói. Cor do ônibus sem filtro: <b class="nit">TransNit</b>, <b class="oce">TransOceânico</b>.</p>
+    <p class="src" data-for="cam">Imagens: NitTrans, pelo Gêmeo Digital da Prefeitura de Niterói. Cada vídeo mostra o último minuto gravado.</p>
+    <p class="src" data-for="bus">Dados: Gêmeo Digital e SIG da Prefeitura de Niterói. Cor do ônibus sem filtro: <b class="nit">TransNit</b>, <b class="oce">TransOceânico</b>.</p>
   </div>
 </section>
+
+<nav id="tabs" aria-label="Seções">
+  <button data-tab="bus" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 3h12a2 2 0 0 1 2 2v12a2 2 0 0 1-1 1.700V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-1.300A2 2 0 0 1 4 17V5a2 2 0 0 1 2-2zm0 3v6h12V6zm1.500 8a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zm9 0a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3z"/></svg>Ônibus</button>
+  <button data-tab="cam" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 6h10a2 2 0 0 1 2 2v2.5l5-3.5v10l-5-3.5V16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg>Câmeras</button>
+</nav>
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="geo.js"></script>
